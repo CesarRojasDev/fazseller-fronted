@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -60,6 +59,9 @@ export function LoginForm() {
         password,
       });
 
+      // remember debe implementarse en el mecanismo de sesión
+      // si tu backend admite esta opción.
+
       router.replace("/dashboard");
       router.refresh();
     } catch (error) {
@@ -83,8 +85,8 @@ export function LoginForm() {
           control={form.control}
           name="email"
           render={({ field }) => (
-            <FormItem className="space-y-2">
-              <FormLabel className="text-sm font-semibold text-[#080D35]">
+            <FormItem className="space-y-2.5">
+              <FormLabel className="font-[family-name:var(--font-head)] text-[13px] font-semibold text-[#00051B]">
                 Correo electrónico
               </FormLabel>
 
@@ -97,19 +99,22 @@ export function LoginForm() {
                   placeholder="tu@empresa.com"
                   disabled={submitting}
                   className="
-                    h-12 rounded-xl
-                    border-[#080D35]/10 bg-white
-                    text-[#080D35]
-                    placeholder:text-[#080D35]/35
-                    transition-all
+                    h-[50px] rounded-[10px]
+                    border-[#E3E6F3] bg-white
+                    px-4 text-[13px] text-[#00051B]
+                    shadow-[0_1px_2px_rgb(4_16_111_/_0.03)]
+                    placeholder:text-[#5B6080]/55
+                    transition-all duration-200
+                    hover:border-[#1313F2]/30
                     focus-visible:border-[#1313F2]
-                    focus-visible:ring-2
+                    focus-visible:ring-[3px]
                     focus-visible:ring-[#1313F2]/15
+                    focus-visible:ring-offset-0
                   "
                 />
               </FormControl>
 
-              <FormMessage className="text-xs" />
+              <FormMessage className="text-xs font-medium text-[#D94848]" />
             </FormItem>
           )}
         />
@@ -119,24 +124,24 @@ export function LoginForm() {
           control={form.control}
           name="password"
           render={({ field }) => (
-            <FormItem className="space-y-2">
+            <FormItem className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <FormLabel className="text-sm font-semibold text-[#080D35]">
+                <FormLabel className="font-[family-name:var(--font-head)] text-[13px] font-semibold text-[#00051B]">
                   Contraseña
                 </FormLabel>
 
                 <Link
                   href="/auth/forgot-password"
                   className="
-                    text-xs font-semibold
+                    rounded-sm text-xs font-semibold
                     text-[#1313F2]
-                    transition-colors
-                    hover:text-[#A513F2]
+                    transition-colors duration-200
+                    hover:text-[#04106F]
                     hover:underline
                     focus-visible:outline-none
                     focus-visible:ring-2
                     focus-visible:ring-[#1313F2]
-                    rounded-sm
+                    focus-visible:ring-offset-2
                   "
                 >
                   ¿Olvidaste tu contraseña?
@@ -150,19 +155,22 @@ export function LoginForm() {
                   placeholder="Ingresa tu contraseña"
                   disabled={submitting}
                   className="
-                    h-12 rounded-xl
-                    border-[#080D35]/10 bg-white
-                    text-[#080D35]
-                    placeholder:text-[#080D35]/35
-                    transition-all
+                    h-[50px] rounded-[10px]
+                    border-[#E3E6F3] bg-white
+                    px-4 text-[13px] text-[#00051B]
+                    shadow-[0_1px_2px_rgb(4_16_111_/_0.03)]
+                    placeholder:text-[#5B6080]/55
+                    transition-all duration-200
+                    hover:border-[#1313F2]/30
                     focus-visible:border-[#1313F2]
-                    focus-visible:ring-2
+                    focus-visible:ring-[3px]
                     focus-visible:ring-[#1313F2]/15
+                    focus-visible:ring-offset-0
                   "
                 />
               </FormControl>
 
-              <FormMessage className="text-xs" />
+              <FormMessage className="text-xs font-medium text-[#D94848]" />
             </FormItem>
           )}
         />
@@ -172,7 +180,7 @@ export function LoginForm() {
           control={form.control}
           name="remember"
           render={({ field }) => (
-            <FormItem className="flex items-center gap-2 space-y-0 pt-1">
+            <FormItem className="flex items-center gap-2.5 space-y-0 pt-0.5">
               <FormControl>
                 <Checkbox
                   id="remember"
@@ -182,19 +190,21 @@ export function LoginForm() {
                   }
                   disabled={submitting}
                   className="
-                    rounded-md
-                    border-[#080D35]/25
+                    h-4 w-4 rounded-[4px]
+                    border-[#E3E6F3]
                     data-[state=checked]:border-[#1313F2]
                     data-[state=checked]:bg-[#1313F2]
+                    data-[state=checked]:text-white
                     focus-visible:ring-2
                     focus-visible:ring-[#1313F2]/20
+                    focus-visible:ring-offset-2
                   "
                 />
               </FormControl>
 
               <FormLabel
                 htmlFor="remember"
-                className="cursor-pointer text-xs font-medium text-[#080D35]/70"
+                className="cursor-pointer text-[12px] font-medium text-[#5B6080]"
               >
                 Mantener sesión iniciada
               </FormLabel>
@@ -208,14 +218,16 @@ export function LoginForm() {
           size="lg"
           disabled={submitting}
           className="
-            mt-2 h-12 w-full rounded-xl
+            group mt-2 h-[50px] w-full rounded-[10px]
             bg-[#1313F2]
-            font-semibold text-white
-            shadow-lg shadow-[#1313F2]/20
+            font-[family-name:var(--font-head)]
+            text-[13px] font-semibold text-white
+            shadow-[0_5px_14px_rgb(19_19_242_/_0.18)]
             transition-all duration-200
+            hover:-translate-y-0.5
             hover:bg-[#1010D6]
-            hover:shadow-xl hover:shadow-[#1313F2]/25
-            active:scale-[0.99]
+            hover:shadow-[0_9px_22px_rgb(19_19_242_/_0.25)]
+            active:translate-y-0
             disabled:cursor-not-allowed
             disabled:opacity-70
           "
@@ -228,7 +240,7 @@ export function LoginForm() {
           ) : (
             <>
               Iniciar sesión
-              <LogIn className="ml-2 h-4 w-4" />
+              <LogIn className="ml-2 h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </>
           )}
         </Button>

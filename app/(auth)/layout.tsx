@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { BrandPanel } from "@/components/auth/brand-panel";
 import { Logo } from "@/components/brand/logo";
@@ -45,7 +44,7 @@ export default function AuthLayout({
           overflow-hidden rounded-[28px]
           border border-[#E3E6F3]
           bg-[#F6F6F6] p-4
-          shadow-[0_30px_80px_-20px_rgb(19_19_242_/_0.35)]
+          shadow-[0_2px_8px_rgb(4_16_111_/_0.04),0_12px_32px_-12px_rgb(4_16_111_/_0.12)]
           sm:p-6
           lg:grid-cols-[1.05fr_1fr] lg:gap-8
         "

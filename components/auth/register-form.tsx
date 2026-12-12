@@ -6,11 +6,7 @@ import { useRouter } from "next/navigation";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import {
-  Loader2,
-  Check,
-  ShieldCheck,
-} from "lucide-react";
+import { Loader2, Check, ShieldCheck, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -56,7 +52,10 @@ const schema = z.object({
 
   terms: z
     .boolean()
-    .refine((value) => value, "Debes aceptar los términos para continuar"),
+    .refine(
+      (value) => value,
+      "Debes aceptar los términos para continuar"
+    ),
 });
 
 type Values = z.infer<typeof schema>;
@@ -79,6 +78,22 @@ const passwordRequirements = [
     test: (password: string) => /[0-9]/.test(password),
   },
 ];
+
+const inputClass = `
+  h-12 rounded-xl border-[#E3E6F3] bg-white
+  text-[13px] text-[#00051B]
+  placeholder:text-[#9298AF]
+  transition-colors duration-200
+  hover:border-[#C8CCE0]
+  focus-visible:border-[#1313F2]
+  focus-visible:ring-2 focus-visible:ring-[#1313F2]/10
+  disabled:cursor-not-allowed disabled:opacity-60
+`;
+
+const labelClass = `
+  font-[family-name:var(--font-head)]
+  text-[12px] font-semibold text-[#00051B]
+`;
 
 export function RegisterForm() {
   const router = useRouter();
@@ -150,7 +165,7 @@ export function RegisterForm() {
             name="fullName"
             render={({ field }) => (
               <FormItem className="space-y-2">
-                <FormLabel className="text-sm font-semibold text-[#080D35]">
+                <FormLabel className={labelClass}>
                   Tu nombre
                 </FormLabel>
 
@@ -160,13 +175,7 @@ export function RegisterForm() {
                     autoComplete="name"
                     placeholder="Ej. Augusto Pérez"
                     disabled={submitting}
-                    className="
-                      h-12 rounded-xl border-[#080D35]/10 bg-white
-                      text-[#080D35] placeholder:text-[#080D35]/35
-                      transition-all
-                      focus-visible:border-[#1313F2]
-                      focus-visible:ring-2 focus-visible:ring-[#1313F2]/15
-                    "
+                    className={inputClass}
                   />
                 </FormControl>
 
@@ -180,7 +189,7 @@ export function RegisterForm() {
             name="companyName"
             render={({ field }) => (
               <FormItem className="space-y-2">
-                <FormLabel className="text-sm font-semibold text-[#080D35]">
+                <FormLabel className={labelClass}>
                   Nombre del negocio
                 </FormLabel>
 
@@ -190,13 +199,7 @@ export function RegisterForm() {
                     autoComplete="organization"
                     placeholder="Ej. Mi Tienda"
                     disabled={submitting}
-                    className="
-                      h-12 rounded-xl border-[#080D35]/10 bg-white
-                      text-[#080D35] placeholder:text-[#080D35]/35
-                      transition-all
-                      focus-visible:border-[#1313F2]
-                      focus-visible:ring-2 focus-visible:ring-[#1313F2]/15
-                    "
+                    className={inputClass}
                   />
                 </FormControl>
 
@@ -212,7 +215,7 @@ export function RegisterForm() {
           name="email"
           render={({ field }) => (
             <FormItem className="space-y-2">
-              <FormLabel className="text-sm font-semibold text-[#080D35]">
+              <FormLabel className={labelClass}>
                 Correo electrónico
               </FormLabel>
 
@@ -224,13 +227,7 @@ export function RegisterForm() {
                   inputMode="email"
                   placeholder="tu@empresa.com"
                   disabled={submitting}
-                  className="
-                    h-12 rounded-xl border-[#080D35]/10 bg-white
-                    text-[#080D35] placeholder:text-[#080D35]/35
-                    transition-all
-                    focus-visible:border-[#1313F2]
-                    focus-visible:ring-2 focus-visible:ring-[#1313F2]/15
-                  "
+                  className={inputClass}
                 />
               </FormControl>
 
@@ -245,7 +242,7 @@ export function RegisterForm() {
           name="password"
           render={({ field }) => (
             <FormItem className="space-y-2">
-              <FormLabel className="text-sm font-semibold text-[#080D35]">
+              <FormLabel className={labelClass}>
                 Crea una contraseña
               </FormLabel>
 
@@ -255,24 +252,18 @@ export function RegisterForm() {
                   autoComplete="new-password"
                   placeholder="Crea una contraseña segura"
                   disabled={submitting}
-                  className="
-                    h-12 rounded-xl border-[#080D35]/10 bg-white
-                    text-[#080D35] placeholder:text-[#080D35]/35
-                    transition-all
-                    focus-visible:border-[#1313F2]
-                    focus-visible:ring-2 focus-visible:ring-[#1313F2]/15
-                  "
+                  className={inputClass}
                 />
               </FormControl>
 
-              {/* Indicador de seguridad */}
-              {hasPassword && (
-                <div className="space-y-3 pt-1">
+              {/* Requisitos de contraseña */}
+              {hasPassword ? (
+                <div className="space-y-3 pt-2">
                   <div
-                    className="flex gap-1"
+                    className="flex gap-1.5"
                     aria-label={`${completedRequirements} de 4 requisitos cumplidos`}
                   >
-                    {passwordRequirements.map((requirement, index) => {
+                    {passwordRequirements.map((requirement) => {
                       const completed = requirement.test(password);
 
                       return (
@@ -282,7 +273,7 @@ export function RegisterForm() {
                             "h-1 flex-1 rounded-full transition-colors duration-200",
                             completed
                               ? "bg-[#1313F2]"
-                              : "bg-[#080D35]/10"
+                              : "bg-[#E3E6F3]"
                           )}
                         />
                       );
@@ -300,19 +291,19 @@ export function RegisterForm() {
                         >
                           <Check
                             className={cn(
-                              "h-3.5 w-3.5 shrink-0",
+                              "h-3 w-3 shrink-0 transition-colors",
                               completed
                                 ? "text-[#1313F2]"
-                                : "text-[#080D35]/25"
+                                : "text-[#A5AAC0]"
                             )}
                           />
 
                           <span
                             className={cn(
-                              "text-[11px]",
+                              "text-[10px] transition-colors",
                               completed
                                 ? "font-medium text-[#1313F2]"
-                                : "text-[#64708B]"
+                                : "text-[#858BA4]"
                             )}
                           >
                             {requirement.label}
@@ -322,11 +313,10 @@ export function RegisterForm() {
                     })}
                   </div>
                 </div>
-              )}
-
-              {!hasPassword && (
-                <FormDescription className="text-xs text-[#64708B]">
-                  Usa al menos 8 caracteres, una mayúscula, una minúscula y un número.
+              ) : (
+                <FormDescription className="text-[11px] leading-relaxed text-[#858BA4]">
+                  Mínimo 8 caracteres, una mayúscula,
+                  una minúscula y un número.
                 </FormDescription>
               )}
 
@@ -351,24 +341,26 @@ export function RegisterForm() {
                     }
                     disabled={submitting}
                     className="
-                      mt-0.5 rounded-md border-[#080D35]/25
+                      mt-0.5 h-4 w-4 rounded-[5px]
+                      border-[#D5D9E8]
                       data-[state=checked]:border-[#1313F2]
                       data-[state=checked]:bg-[#1313F2]
-                      focus-visible:ring-2 focus-visible:ring-[#1313F2]/20
+                      focus-visible:ring-2
+                      focus-visible:ring-[#1313F2]/15
                     "
                   />
                 </FormControl>
 
                 <label
                   htmlFor="register-terms"
-                  className="cursor-pointer text-xs leading-relaxed text-[#64708B]"
+                  className="cursor-pointer text-[11px] leading-[1.7] text-[#5B6080]"
                 >
                   He leído y acepto los{" "}
                   <Link
                     href="https://fazseller.com/terminos"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-[#1313F2] hover:text-[#A513F2] hover:underline"
+                    className="font-semibold text-[#1313F2] transition-colors hover:text-[#04106F]"
                   >
                     Términos y condiciones
                   </Link>{" "}
@@ -377,7 +369,7 @@ export function RegisterForm() {
                     href="https://fazseller.com/privacidad"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-[#1313F2] hover:text-[#A513F2] hover:underline"
+                    className="font-semibold text-[#1313F2] transition-colors hover:text-[#04106F]"
                   >
                     Política de privacidad
                   </Link>
@@ -390,20 +382,22 @@ export function RegisterForm() {
           )}
         />
 
-        {/* Botón de registro */}
+        {/* Botón principal */}
         <Button
           type="submit"
           size="lg"
           disabled={submitting}
           className="
             mt-2 h-12 w-full rounded-xl
-            bg-[#1313F2] font-semibold text-white
-            shadow-lg shadow-[#1313F2]/20
+            bg-[#1313F2]
+            font-[family-name:var(--font-head)]
+            text-[13px] font-semibold text-white
+            shadow-sm shadow-[#1313F2]/10
             transition-all duration-200
             hover:bg-[#1010D6]
-            hover:shadow-xl hover:shadow-[#1313F2]/25
+            hover:shadow-md hover:shadow-[#1313F2]/15
             active:scale-[0.99]
-            disabled:cursor-not-allowed disabled:opacity-70
+            disabled:cursor-not-allowed disabled:opacity-60
           "
         >
           {submitting ? (
@@ -414,14 +408,16 @@ export function RegisterForm() {
           ) : (
             <>
               Crear cuenta gratis
+              <ArrowRight className="ml-2 h-4 w-4" />
             </>
           )}
         </Button>
 
-        {/* Confianza */}
+        {/* Seguridad */}
         <div className="flex items-center justify-center gap-2 pt-1">
-          <ShieldCheck className="h-4 w-4 text-[#1313F2]" />
-          <span className="text-[11px] text-[#64708B]">
+          <ShieldCheck className="h-3.5 w-3.5 text-[#12A150]" />
+
+          <span className="text-[11px] text-[#5B6080]/80">
             Tus datos están protegidos.
           </span>
         </div>

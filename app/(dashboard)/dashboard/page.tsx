@@ -203,7 +203,7 @@ export default function DashboardPage() {
             </Badge>
 
             <div className="space-y-2">
-              <h2 className="text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+              <h2 className="text-2xl font-bold leading-tight text-white tracking-tight sm:text-3xl">
                 Todo empieza con una buena gestión.
               </h2>
 

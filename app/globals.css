@@ -1,73 +1,133 @@
+
+@import "@fontsource-variable/sora";
+@import "@fontsource-variable/inter";
+
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
-/* Tokens estándar de shadcn/ui, con la paleta de FazSeller */
+/* ========================================
+   FAZSELLER DESIGN SYSTEM
+======================================== */
+
 :root {
-  --radius: 0.5rem;
-  --background: #f6f6f6;
-  --foreground: #00051b;
+  /* Radius */
+  --radius: 0.75rem;
+
+  /* Brand colors */
+  --brand-blue: #1313f2;
+  --brand-navy: #04106f;
+  --brand-deep: #00051b;
+  --brand-black: #000310;
+  --brand-snow: #f6f6f6;
+  --brand-soft: #e8ebff;
+  --brand-mid: #6b7cff;
+
+  /* Main UI */
+  --background: #ffffff;
+  --foreground: #0b0f2a;
+
   --card: #ffffff;
   --card-foreground: #00051b;
+
   --popover: #ffffff;
   --popover-foreground: #00051b;
+
+  /* Primary */
   --primary: #1313f2;
   --primary-foreground: #ffffff;
-  --secondary: #eef0ff;
+
+  /* Secondary */
+  --secondary: #e8ebff;
   --secondary-foreground: #04106f;
-  --muted: #eceef7;
-  --muted-foreground: #5a6080;
-  --accent: #eef0ff;
+
+  /* Muted */
+  --muted: #f6f6f6;
+  --muted-foreground: #5b6080;
+
+  /* Accent */
+  --accent: #e8ebff;
   --accent-foreground: #04106f;
+
+  /* States */
   --destructive: #d92d20;
-  --border: #e1e3ef;
-  --input: #d3d6e8;
+  --success: #12a150;
+  --warning: #e07b00;
+
+  /* Borders */
+  --border: #e3e6f3;
+  --input: #e3e6f3;
   --ring: #1313f2;
+
+  /* Additional */
   --spark: #ffb800;
   --spark-foreground: #00051b;
-  --success: #12805c;
+
+  /* Sidebar */
   --sidebar: #ffffff;
   --sidebar-foreground: #00051b;
   --sidebar-primary: #1313f2;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #eef0ff;
+  --sidebar-accent: #e8ebff;
   --sidebar-accent-foreground: #04106f;
-  --sidebar-border: #e1e3ef;
+  --sidebar-border: #e3e6f3;
   --sidebar-ring: #1313f2;
-  --brand-dark: #04106f;
-  --brand-deep: #00051b;
 }
 
+/* ========================================
+   TAILWIND THEME
+======================================== */
+
 @theme inline {
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Sora Variable", "Sora", ui-sans-serif, system-ui, sans-serif;
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+
   --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
   --color-spark: var(--spark);
   --color-spark-foreground: var(--spark-foreground);
-  --color-success: var(--success);
-  --color-brand-dark: var(--brand-dark);
+
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-navy: var(--brand-navy);
   --color-brand-deep: var(--brand-deep);
+  --color-brand-black: var(--brand-black);
+  --color-brand-snow: var(--brand-snow);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-mid: var(--brand-mid);
+
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -78,15 +138,49 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* ========================================
+   BASE
+======================================== */
+
 @layer base {
-  * { @apply border-border outline-ring/50; }
-  body { @apply bg-background text-foreground antialiased; }
-  h1, h2, h3 { letter-spacing: -0.02em; }
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter Variable", "Inter", sans-serif;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Sora Variable", "Sora", sans-serif;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+    color: var(--brand-deep);
+  }
 }
+
+/* ========================================
+   UTILITIES
+======================================== */
 
 .bg-grid {
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
   background-size: 32px 32px;
+}
+
+.brand-gradient {
+  background: linear-gradient(
+    100deg,
+    #1313f2 10%,
+    #5a6bff 60%,
+    #8f9bff
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

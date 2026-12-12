@@ -2,214 +2,300 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Check,
-  ArrowRight,
-  Sparkles,
-} from "lucide-react";
+import { Check, Box, Sparkles, ArrowRight } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  Tabs,
-  TabsList,
-  TabsTrigger,
-} from "@/components/ui/tabs";
+  plans,
+  currency,
+  annualDiscount,
+  type BillingPeriod,
+} from "@/lib/plans";
 
-import { currentPlan, plans } from "@/lib/mock-data";
-import { cn } from "@/lib/utils";
+type PlansGridProps = {
+  currentPlanName: string;
+};
 
-type BillingPeriod = "monthly" | "yearly";
+export function PlansGrid({ currentPlanName }: PlansGridProps) {
+  const [billingPeriod, setBillingPeriod] =
+    useState<BillingPeriod>("monthly");
 
-const formatPrice = (price: number) =>
-  new Intl.NumberFormat("es-PE", {
-    minimumFractionDigits: price % 1 === 0 ? 0 : 2,
-    maximumFractionDigits: 2,
-  }).format(price);
+  const isYearly = billingPeriod === "yearly";
 
-export function PlansGrid() {
-  const [period, setPeriod] = useState<BillingPeriod>("monthly");
-
-  const yearly = period === "yearly";
+  const formatPrice = (price: number) =>
+    price.toLocaleString("es-PE");
 
   return (
     <div className="space-y-6">
+
       {/* SELECTOR DE FACTURACIÓN */}
-      <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-        <Tabs
-          value={period}
-          onValueChange={(value) => setPeriod(value as BillingPeriod)}
-        >
-          <TabsList className="h-11 rounded-full border bg-white p-1">
-            <TabsTrigger
-              value="monthly"
-              className="rounded-full px-5 data-[state=active]:bg-[#1313F2] data-[state=active]:text-white"
-            >
-              Mensual
-            </TabsTrigger>
 
-            <TabsTrigger
-              value="yearly"
-              className="gap-2 rounded-full px-5 data-[state=active]:bg-[#1313F2] data-[state=active]:text-white"
-            >
-              Anual
-              <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
-                -20%
-              </span>
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
+      <div className="flex flex-col items-center gap-3">
+        <div className="inline-flex rounded-full border border-border bg-brand-snow p-1">
+          <button
+            type="button"
+            onClick={() => setBillingPeriod("monthly")}
+            aria-pressed={!isYearly}
+            className={`rounded-full px-5 py-2.5 text-sm font-semibold transition-all ${
+              !isYearly
+                ? "bg-white text-brand-blue shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            Mensual
+          </button>
 
-        {yearly && (
-          <p className="text-xs font-medium text-emerald-700">
-            Ahorras el equivalente a 2 meses
-          </p>
-        )}
+          <button
+            type="button"
+            onClick={() => setBillingPeriod("yearly")}
+            aria-pressed={isYearly}
+            className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all ${
+              isYearly
+                ? "bg-white text-brand-blue shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            Anual
+
+            <span className="rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-extrabold text-green-700">
+              -{annualDiscount}%
+            </span>
+          </button>
+        </div>
+
+        <p className="text-xs text-muted-foreground">
+          {isYearly
+            ? `Ahorra un ${annualDiscount}% pagando anualmente.`
+            : "Paga mes a mes, sin compromisos anuales."}
+        </p>
       </div>
 
-      {/* TARJETAS */}
-      <div className="grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-4">
-        {plans.map((p) => {
-          const current = p.name === currentPlan.name;
+      {/* TARJETAS DE PLANES */}
 
-          const monthlyPrice = p.price;
-          const effectiveMonthlyPrice = yearly
-            ? Math.round(monthlyPrice * 0.8 * 100) / 100
-            : monthlyPrice;
+      <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-4">
+        {plans.map((plan) => {
+          const isCurrent = plan.name === currentPlanName;
+          const isFeatured = Boolean(plan.featured);
 
-          const totalYearly = effectiveMonthlyPrice * 12;
+          const price = isYearly ? plan.yearly : plan.monthly;
+          const annualTotal = plan.yearly * 12;
 
           return (
             <Card
-              key={p.id}
-              className={cn(
-                "relative flex flex-col gap-0 overflow-visible rounded-2xl border-border/70 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg",
-                p.featured &&
-                  "border-[#1313F2] ring-1 ring-[#1313F2]/20",
-                current && "border-[#1313F2]/50"
-              )}
+              key={plan.name}
+              className={`relative flex flex-col gap-0 overflow-visible rounded-2xl border p-0 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
+                isFeatured
+                  ? "border-brand-blue bg-gradient-to-br from-brand-blue to-brand-navy text-white shadow-lg shadow-brand-blue/20"
+                  : "border-border bg-white shadow-sm hover:border-brand-blue/50"
+              }`}
             >
-              {p.featured && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <Badge className="gap-1 border-0 bg-[#1313F2] px-3 py-1 text-white shadow-md hover:bg-[#1313F2]">
-                    <Sparkles className="size-3" />
+              {/* ETIQUETA DESTACADA */}
+
+              {isFeatured && (
+                <div className="absolute -top-3 left-1/2 z-10 -translate-x-1/2">
+                  <span className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-xs font-bold text-brand-blue shadow-md">
+                    <Sparkles className="size-3.5" />
                     Más elegido
-                  </Badge>
+                  </span>
                 </div>
               )}
 
-              <CardHeader className="space-y-3 px-5 pb-2 pt-7">
-                <div className="flex items-center justify-between gap-2">
-                  <CardTitle className="text-lg font-bold">
-                    {p.name}
-                  </CardTitle>
+              <CardContent className="flex flex-1 flex-col p-6">
 
-                  {current && (
-                    <Badge
-                      variant="outline"
-                      className="border-[#1313F2]/20 bg-[#1313F2]/5 text-[#1313F2]"
+                {/* NOMBRE Y DESCRIPCIÓN */}
+
+                <div className="mb-5">
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <h3
+                      className={`font-heading text-xl font-bold ${
+                        isFeatured ? "text-white" : "text-brand-deep"
+                      }`}
                     >
-                      Tu plan
-                    </Badge>
-                  )}
-                </div>
+                      {plan.name}
+                    </h3>
 
-                <CardDescription className="min-h-10 text-sm leading-relaxed">
-                  {p.desc}
-                </CardDescription>
-              </CardHeader>
-
-              <CardContent className="flex flex-1 flex-col gap-5 px-5 pb-5 pt-3">
-                {/* PRECIO */}
-                <div>
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-sm font-semibold text-muted-foreground">
-                      S/
-                    </span>
-
-                    <span className="text-4xl font-extrabold tracking-tight text-[#080D35]">
-                      {formatPrice(effectiveMonthlyPrice)}
-                    </span>
+                    {isCurrent && (
+                      <Badge className="border-0 bg-green-100 text-green-700 hover:bg-green-100">
+                        Tu plan
+                      </Badge>
+                    )}
                   </div>
 
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {yearly
-                      ? `S/ ${formatPrice(totalYearly)} facturados al año`
-                      : "Facturación mensual"}
+                  <p
+                    className={`min-h-[4.4em] text-sm leading-relaxed ${
+                      isFeatured
+                        ? "text-white/75"
+                        : "text-muted-foreground"
+                    }`}
+                  >
+                    {plan.description}
                   </p>
                 </div>
 
-                {/* LÍMITE */}
-                <div className="flex items-center gap-3 rounded-xl bg-[#1313F2]/[0.055] p-3">
-                  <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#1313F2]/10 text-[#1313F2]">
-                    <Sparkles className="size-4" />
+                {/* PRECIO */}
+
+                <div className="mb-5 min-h-[110px]">
+                  <div
+                    className={`flex items-baseline gap-1 font-heading ${
+                      isFeatured ? "text-white" : "text-brand-deep"
+                    }`}
+                  >
+                    <span className="text-xl font-semibold">
+                      {currency}
+                    </span>
+
+                    <span className="text-5xl font-extrabold leading-none tracking-tight">
+                      {formatPrice(price)}
+                    </span>
+
+                    <span className="ml-1 text-sm opacity-70">
+                      /mes
+                    </span>
                   </div>
+
+                  {isYearly && plan.monthly > 0 ? (
+                    <div className="mt-3 space-y-1">
+                      <p
+                        className={`text-xs ${
+                          isFeatured
+                            ? "text-white/60"
+                            : "text-muted-foreground"
+                        }`}
+                      >
+                        Antes:{" "}
+                        <span className="line-through">
+                          {currency} {formatPrice(plan.monthly)}
+                        </span>
+                        {" "}/mes
+                      </p>
+
+                      <p
+                        className={`text-xs font-semibold ${
+                          isFeatured
+                            ? "text-white"
+                            : "text-green-700"
+                        }`}
+                      >
+                        {currency} {formatPrice(annualTotal)} al año
+                      </p>
+                    </div>
+                  ) : (
+                    <p
+                      className={`mt-3 text-xs ${
+                        isFeatured
+                          ? "text-white/65"
+                          : "text-muted-foreground"
+                      }`}
+                    >
+                      {plan.monthly === 0
+                        ? "Gratis para siempre"
+                        : "Facturación mensual"}
+                    </p>
+                  )}
+                </div>
+
+                {/* LÍMITE DE PRODUCTOS */}
+
+                <div
+                  className={`mb-5 flex items-center gap-3 rounded-xl p-3 ${
+                    isFeatured
+                      ? "bg-white/15 text-white"
+                      : "bg-brand-soft text-brand-navy"
+                  }`}
+                >
+                  <Box className="size-5 shrink-0" />
 
                   <div>
-                    <p className="text-lg font-bold text-[#080D35]">
-                      {p.limit.toLocaleString()}
+                    <p className="text-xs opacity-75">
+                      Capacidad de productos
                     </p>
-                    <p className="text-xs text-muted-foreground">
-                      Productos incluidos
+
+                    <p className="font-heading text-lg font-extrabold">
+                      {plan.products.toLocaleString("es-PE")}
+                      <span className="ml-1 text-xs font-normal opacity-75">
+                        productos
+                      </span>
                     </p>
                   </div>
                 </div>
 
-                {/* BENEFICIOS */}
-                <div className="space-y-2.5">
-                  {[
-                    "Todas las herramientas",
-                    "Catálogos y etiquetas",
-                    "Generador de SKU",
-                    "Actualizaciones incluidas",
-                  ].map((feature) => (
-                    <div
-                      key={feature}
-                      className="flex items-start gap-2 text-sm text-muted-foreground"
-                    >
-                      <Check className="mt-0.5 size-4 shrink-0 text-[#1313F2]" />
-                      {feature}
-                    </div>
-                  ))}
+                {/* CARACTERÍSTICAS */}
+
+                <div className="flex flex-1 flex-col gap-4">
+                  <span
+                    className={`text-xs font-extrabold uppercase tracking-wider ${
+                      isFeatured
+                        ? "text-white/65"
+                        : "text-muted-foreground"
+                    }`}
+                  >
+                    ¿Qué incluye?
+                  </span>
+
+                  <ul className="space-y-3">
+                    {plan.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className={`flex items-start gap-2.5 text-sm leading-relaxed ${
+                          isFeatured
+                            ? "text-white"
+                            : "text-foreground"
+                        }`}
+                      >
+                        <span
+                          className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full ${
+                            isFeatured
+                              ? "bg-white/15 text-white"
+                              : "bg-brand-soft text-brand-blue"
+                          }`}
+                        >
+                          <Check className="size-3.5" />
+                        </span>
+
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                {/* CTA */}
-                <Button
-                  className={cn(
-                    "mt-auto w-full rounded-xl",
-                    p.featured &&
-                      !current &&
-                      "bg-[#1313F2] text-white hover:bg-[#1010D0]"
+                {/* BOTÓN */}
+
+                <div className="mt-8">
+                  <Button
+                    type="button"
+                    disabled
+                    variant={isFeatured ? "default" : "outline"}
+                    className={`w-full gap-2 font-semibold ${
+                      isFeatured
+                        ? "border-0 bg-white text-brand-blue shadow-none hover:bg-white/90"
+                        : "border-border hover:border-brand-blue hover:text-brand-blue"
+                    }`}
+                  >
+                    {isCurrent ? "Plan actual" : plan.cta}
+                    <ArrowRight className="size-4" />
+                  </Button>
+
+                  {!isCurrent && (
+                    <p
+                      className={`mt-2 text-center text-[11px] ${
+                        isFeatured
+                          ? "text-white/60"
+                          : "text-muted-foreground"
+                      }`}
+                    >
+                      Contratación próximamente
+                    </p>
                   )}
-                  variant={current ? "outline" : p.featured ? "default" : "secondary"}
-                  disabled={current}
-                >
-                  {current ? (
-                    "Plan actual"
-                  ) : (
-                    <>
-                      Elegir {p.name}
-                      <ArrowRight className="ml-2 size-4" />
-                    </>
-                  )}
-                </Button>
+                </div>
+
               </CardContent>
             </Card>
           );
         })}
       </div>
-
-      <p className="text-center text-sm text-muted-foreground">
-        Sin funciones bloqueadas ni sorpresas. Todos los planes incluyen
-        las mismas herramientas.
-      </p>
     </div>
   );
 }
